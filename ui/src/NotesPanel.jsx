@@ -507,7 +507,7 @@ export function AttachmentIcon({ count }) {
   )
 }
 
-function NoteCard({ note, onEdit, onDelete, onTogglePin, hourCycle, dateFormat, showCreated }) {
+function NoteCard({ note, onEdit, onDelete, onTogglePin, onTagClick, hourCycle, dateFormat, showCreated }) {
   return (
     <Card shadow="sm" padding="md" radius="md" withBorder onClick={() => onEdit(note)} style={{ cursor: 'pointer' }}>
       <Stack gap="xs">
@@ -542,7 +542,21 @@ function NoteCard({ note, onEdit, onDelete, onTogglePin, hourCycle, dateFormat, 
           {note.tags && (
             <Group gap="xs" mt="xs">
               {sortedTags(note.tags).map((tag, idx) => (
-                <Badge key={`${tag}-${idx}`} size="sm" variant="light">{tag}</Badge>
+                <Badge
+                  key={`${tag}-${idx}`}
+                  component="button"
+                  type="button"
+                  size="sm"
+                  variant="light"
+                  aria-label={`Search notes for tag ${tag}`}
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    onTagClick(tag)
+                  }}
+                  style={{ cursor: 'pointer' }}
+                >
+                  {tag}
+                </Badge>
               ))}
             </Group>
           )}
@@ -978,6 +992,12 @@ export default function NotesPanel({ registerActions, userId, hourCycle = 'auto'
       return
     }
     setActiveSearch(search)
+  }
+
+  const searchForTag = (tag) => {
+    const tagSearch = { q: tag, searchTitles: false, searchContent: false, searchTags: true }
+    setSearch(tagSearch)
+    setActiveSearch(tagSearch)
   }
 
   const clearAll = () => {
@@ -2102,7 +2122,7 @@ export default function NotesPanel({ registerActions, userId, hourCycle = 'auto'
         <>
           <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md" style={{ width: "100%" }}>
             {sortedNotes.map((n) => (
-              <NoteCard key={n.id} note={n} onEdit={openEdit} onDelete={remove} onTogglePin={togglePin} hourCycle={hourCycle} dateFormat={dateFormat} showCreated={showCreated} />
+              <NoteCard key={n.id} note={n} onEdit={openEdit} onDelete={remove} onTogglePin={togglePin} onTagClick={searchForTag} hourCycle={hourCycle} dateFormat={dateFormat} showCreated={showCreated} />
             ))}
           </SimpleGrid>
           {loadMoreIndicator}
@@ -2142,7 +2162,21 @@ export default function NotesPanel({ registerActions, userId, hourCycle = 'auto'
                     {n.tags && (
                       <Group gap="xs">
                         {sortedTags(n.tags).map((tag, idx) => (
-                          <Badge key={`${tag}-${idx}`} size="sm" variant="light">{tag}</Badge>
+                          <Badge
+                            key={`${tag}-${idx}`}
+                            component="button"
+                            type="button"
+                            size="sm"
+                            variant="light"
+                            aria-label={`Search notes for tag ${tag}`}
+                            onClick={(event) => {
+                              event.stopPropagation()
+                              searchForTag(tag)
+                            }}
+                            style={{ cursor: 'pointer' }}
+                          >
+                            {tag}
+                          </Badge>
                         ))}
                       </Group>
                     )}

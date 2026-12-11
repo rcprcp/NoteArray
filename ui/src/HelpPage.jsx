@@ -56,7 +56,7 @@ const USER_GUIDE_HTML = dompurify.sanitize(
 const PAGES = {
   faq: {
     title: 'Frequently Asked Questions (FAQ)',
-    updated: 'November 2026',
+    updated: 'December 2026',
     sections: [
       {
         heading: 'What happens if my session expires while I am editing?',
@@ -88,7 +88,7 @@ const PAGES = {
       },
       {
         heading: 'How do tags and search work?',
-        body: 'Tags are space-delimited words attached to each note (for example: "work project-alpha urgent"). Use the Search Notes panel to search note titles, content and tags (tick Search Tags to match tags by part of a word, or "Find notes with attachments" to keep only notes with files). The header Pinned and Untagged buttons are click-on, click-off filters that combine with your search.',
+        body: 'Tags are space-delimited words attached to each note (for example: "work project-alpha urgent"). Click a tag badge in the note list to search for matching tags only; Search Tags is turned on and Search Titles and Search Note Content are turned off automatically. You can also use the Search Notes panel to search note titles, content and tags (tick Search Tags to match tags by part of a word, or "Find notes with attachments" to keep only notes with files). The header Pinned and Untagged buttons are click-on, click-off filters that combine with your search.',
       },
       {
         heading: 'Can I import or export my notes?',
@@ -102,7 +102,7 @@ const PAGES = {
   },
   guide: {
     title: "Note[A]rray User's Guide",
-    updated: 'October 2026',
+    updated: 'December 2026',
     html: USER_GUIDE_HTML,
   },
   privacy: {

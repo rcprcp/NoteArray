@@ -2,7 +2,7 @@
 
 A practical guide to using Note[A]rray, a modern note-taking application that works on desktop, tablet, and mobile devices.
 
-**Last updated: 2 November 2026**
+**Last updated: 11 December 2026**
 
 ---
 
@@ -231,7 +231,7 @@ joplin important work
 - Tags are **auto-lowercased**.
 - Up to **10,000 characters** of tags per note.
 - While you type, tags preview as colored badges.
-- Tags show in the notes list as badges under each note's title.
+- Tags show in the notes list as clickable badges under each note's title. Click a badge to search for matching tags only; this automatically enables **Search Tags** and turns off **Search Titles** and **Search Note Content**.
 
 > **Why tags instead of folders?** Tags let a note belong to many categories at once. When you import from Joplin, your folder hierarchy is converted into tags automatically (see [Importing & Exporting Notes](#7-importing--exporting-notes)).
 

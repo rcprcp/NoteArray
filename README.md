@@ -809,6 +809,7 @@ Task checkboxes are part of the note body, not a separate feature:
 - **Search Notes panel** – One header button opens the combined search panel: the text search box with its **Search Titles / Search Note Content / Search Tags** scope checkboxes plus the **Find notes with attachments** filter. Toggled with the **Search Notes** header button
   - There is no separate tag picker: tags are found through the **Search Tags** scope, which matches any part of a tag
     (so `sup` finds `super-duper`, and `grq` finds notes in `grq` and `grq/cobol`)
+  - Clicking a tag badge in the list searches matching tags only; it enables **Search Tags** and disables title and content search.
 - **Pinned button** – **Pinned** toggle button in the header filters directly to pinned notes
 - **Untagged button** – **Untagged** toggle filters to notes with no tags
 - **Active filter badges** showing which filters are applied
