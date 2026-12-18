@@ -6,7 +6,7 @@ import { useMediaQuery } from '@mantine/hooks'
 import { notifications } from '@mantine/notifications'
 import ImportExportPanel from './ImportExportPanel'
 import { RichTextEditor } from '@mantine/tiptap'
-import { Node, mergeAttributes } from '@tiptap/core'
+import { Extension, Node, mergeAttributes } from '@tiptap/core'
 import { useEditor } from '@tiptap/react'
 import dompurify from 'dompurify'
 import StarterKit from '@tiptap/starter-kit'
@@ -111,6 +111,36 @@ function isAllowedLinkUri(url) {
   // Bare hostnames/paths without an explicit scheme will get defaultProtocol ('https').
   return true
 }
+
+/**
+ * Sanitize the HTML produced by tiptap-markdown's parser, not the Markdown
+ * source itself. DOMPurify treats Markdown autolinks such as
+ * `<https://example.com/?a=1&b=2>` as an HTML tag and strips them (and escapes
+ * `&` in the surrounding text), so sanitizing Markdown before parsing made
+ * pasted URLs vanish when the controlled value synced back into the editor.
+ *
+ * Runs after Markdown (priority 50) so its parser already exists, and wraps
+ * that parser so both the initial content and later setContent calls are
+ * sanitized after Markdown has been converted to HTML.
+ */
+const SafeMarkdown = Extension.create({
+  name: 'safeMarkdown',
+  priority: 10,
+  onBeforeCreate() {
+    const markdown = this.editor.storage.markdown
+    if (!markdown?.parser || typeof markdown.parser.parse !== 'function') return
+    const parseMarkdown = markdown.parser.parse.bind(markdown.parser)
+    const parse = (content, options) => {
+      const html = parseMarkdown(content, options)
+      return typeof html === 'string' ? dompurify.sanitize(html) : html
+    }
+    markdown.parser.parse = parse
+    const initial = this.editor.options.initialContent
+    if (typeof initial === 'string') {
+      this.editor.options.content = parse(initial)
+    }
+  },
+})
 
 const ImageNode = Node.create({
   name: 'image',
@@ -292,8 +322,9 @@ function MarkdownEditor({ value, onChange, onDropFiles, onPreviewAttachment, hei
         placeholder: 'Write your note here, or drag and drop an image or PDF...',
       }),
       Markdown,
+      SafeMarkdown,
     ],
-    content: dompurify.sanitize(value || '') || '',
+    content: value || '',
     onUpdate: ({ editor }) => {
       const markdown = editor.storage.markdown?.getMarkdown ? editor.storage.markdown.getMarkdown() : editor.getText()
       onChange(markdown)
@@ -334,7 +365,7 @@ function MarkdownEditor({ value, onChange, onDropFiles, onPreviewAttachment, hei
 
   useEffect(() => {
     if (!editor) return
-    const nextMarkdown = dompurify.sanitize(value || '') || ''
+    const nextMarkdown = value || ''
     const currentMarkdown = editor.storage.markdown?.getMarkdown ? editor.storage.markdown.getMarkdown() : editor.getText()
     if (currentMarkdown !== nextMarkdown) {
       editor.commands.setContent(nextMarkdown, { emitUpdate: false })
