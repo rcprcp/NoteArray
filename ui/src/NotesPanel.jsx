@@ -1025,19 +1025,22 @@ export default function NotesPanel({ registerActions, userId, hourCycle = 'auto'
     setActiveSearch(search)
   }
 
-  const searchForTag = (tag) => {
+  const searchForTag = (tag, { openPanel = true } = {}) => {
     const tagSearch = { q: tag, searchTitles: false, searchContent: false, searchTags: true }
     setSearch(tagSearch)
     setActiveSearch(tagSearch)
-    // Show the populated search form so the user can refine the tag search.
-    setSearchVisible(true)
-    setTagsVisible(true)
+    // The search form keeps the tag scope options so the user can refine the
+    // search later. Callers leaving the editor land directly on the filtered
+    // notes list instead of opening the search screen.
+    setSearchVisible(openPanel)
+    setTagsVisible(openPanel)
   }
 
   /**
    * From the note editor, clicking a tag returns to the notes list filtered to
    * that tag. Flush the open note first so its latest edits and tags are saved
-   * before the list reloads with the populated search form.
+   * before the list reloads. The search options are populated for refining,
+   * but the search panel stays closed so the tag's notes list is shown.
    */
   const viewNotesWithTag = async (tag) => {
     const saved = await flushPendingChangesRef.current()
@@ -1047,7 +1050,7 @@ export default function NotesPanel({ registerActions, userId, hourCycle = 'auto'
     setCreateMode(false)
     setEditMode(false)
     setFormError(null)
-    searchForTag(tag)
+    searchForTag(tag, { openPanel: false })
   }
 
   const clearAll = () => {
