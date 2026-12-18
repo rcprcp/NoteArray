@@ -231,7 +231,7 @@ joplin important work
 - Tags are **auto-lowercased**.
 - Up to **10,000 characters** of tags per note.
 - While you type, tags preview as colored badges.
-- Tags show in the notes list as clickable badges under each note's title. Click a badge to search for matching tags only; this automatically enables **Search Tags** and turns off **Search Titles** and **Search Note Content**.
+- Tags show as clickable badges under each note's title in the list and below the **Tags** field while editing a note. Click a badge to return to the notes list filtered to matching tags only; this opens the search panel with the tag filled in, enables **Search Tags**, and turns off **Search Titles** and **Search Note Content**, so you can refine the search.
 
 > **Why tags instead of folders?** Tags let a note belong to many categories at once. When you import from Joplin, your folder hierarchy is converted into tags automatically (see [Importing & Exporting Notes](#7-importing--exporting-notes)).
 

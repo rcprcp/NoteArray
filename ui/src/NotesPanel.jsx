@@ -1029,6 +1029,25 @@ export default function NotesPanel({ registerActions, userId, hourCycle = 'auto'
     const tagSearch = { q: tag, searchTitles: false, searchContent: false, searchTags: true }
     setSearch(tagSearch)
     setActiveSearch(tagSearch)
+    // Show the populated search form so the user can refine the tag search.
+    setSearchVisible(true)
+    setTagsVisible(true)
+  }
+
+  /**
+   * From the note editor, clicking a tag returns to the notes list filtered to
+   * that tag. Flush the open note first so its latest edits and tags are saved
+   * before the list reloads with the populated search form.
+   */
+  const viewNotesWithTag = async (tag) => {
+    const saved = await flushPendingChangesRef.current()
+    if (!saved) return // stay in the editor rather than dropping unsaved fields
+    clearAutoSaveTimer()
+    setImportOpen(false)
+    setCreateMode(false)
+    setEditMode(false)
+    setFormError(null)
+    searchForTag(tag)
   }
 
   const clearAll = () => {
@@ -2070,7 +2089,18 @@ export default function NotesPanel({ registerActions, userId, hourCycle = 'auto'
             {form.tags && (
               <Group gap="xs" mt="xs">
                 {form.tags.split(/\s+/).filter((t) => t.length > 0).map((t, i) => (
-                  <Badge key={i} size="sm" variant="light">{t}</Badge>
+                  <Badge
+                    key={`${t}-${i}`}
+                    component="button"
+                    type="button"
+                    size="sm"
+                    variant="light"
+                    aria-label={`Search notes for tag ${t}`}
+                    onClick={() => viewNotesWithTag(t)}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    {t}
+                  </Badge>
                 ))}
               </Group>
             )}
